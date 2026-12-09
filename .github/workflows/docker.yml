@@ -139,3 +139,17 @@ jobs:
                   cache-from: type=gha,scope=mycook-mcp
                   cache-to: type=gha,mode=max,scope=mycook-mcp
                   platforms: linux/amd64
+
+    notify-cloud-rollout:
+        needs: [build-full, build-mcp]
+        if: |
+            always() &&
+            (needs.build-full.result == 'success' || needs.build-mcp.result == 'success')
+        runs-on: ubuntu-latest
+        steps:
+            - name: Cloud rollout hint
+              run: |
+                  echo "### Cloud MyCook rollout" >> "$GITHUB_STEP_SUMMARY"
+                  echo "- Cron pulls \`mycook:full\` + \`mycook-mcp\` at **04:00 / 16:00 CST** via \`~/fleet/mycook/update.sh\`." >> "$GITHUB_STEP_SUMMARY"
+                  echo "- Manual: \`ssh cloud 'cd ~/fleet/mycook && ./update.sh'\`" >> "$GITHUB_STEP_SUMMARY"
+                  echo "- Digest-aware: unchanged images skip container recreate." >> "$GITHUB_STEP_SUMMARY"
