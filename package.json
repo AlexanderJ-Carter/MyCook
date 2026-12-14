@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "jose": "^6.2.19"
+    "jose": "^6.3.1"
   },
   "devDependencies": {
     "vitepress": "^1.6.4"
